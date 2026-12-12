@@ -1,0 +1,75 @@
+name: Update Profile Dashboard
+
+on:
+  schedule:
+    # Run every 6 hours (minute 17 avoids top-of-hour runner queues)
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/generated/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-dashboard
+  cancel-in-progress: true
+
+jobs:
+  build-dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate live dashboard SVGs
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_dashboard.py --mode live
+
+      - name: Validate generated SVGs
+        run: |
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          expected = [
+              "stats.svg",
+              "languages.svg",
+              "contributions.svg",
+              "serpent-trail.svg",
+              "activity.svg",
+              "repos.svg",
+          ]
+          base = Path("assets/generated")
+          for name in expected:
+              p = base / name
+              assert p.exists(), f"Missing {p}"
+              raw = p.read_bytes()
+              assert 500 < len(raw) < 150_000, f"Unexpected size for {p}: {len(raw)}"
+              ET.fromstring(raw)
+          print("All 6 generated SVGs validated.")
+          EOF
+
+      - name: Commit updated dashboard SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated/
+          if git diff --staged --quiet; then
+            echo "No dashboard changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(dashboard): refresh live profile telemetry SVGs"
+          git push

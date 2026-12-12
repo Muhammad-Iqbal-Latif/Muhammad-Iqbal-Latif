@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 252" width="394" height="252" role="img" aria-labelledby="t d">
+<title id="t">CTF Arena — Team and Organizing</title>
+<desc id="d">Plaques for OWLSEC CTF team membership and Cyber-Hacktivators Club CTF organizing and challenge authoring.</desc>
+<defs>
+  <linearGradient id="ar2-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#111A2E"/>
+    <stop offset="48%" stop-color="#0A0F1C"/>
+    <stop offset="100%" stop-color="#060A14"/>
+  </linearGradient>
+  <linearGradient id="ar2-rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3FD0C9" stop-opacity="0.30"/>
+    <stop offset="35%" stop-color="#F1EBDD" stop-opacity="0.11"/>
+    <stop offset="72%" stop-color="#5AA9FF" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#D08A3C" stop-opacity="0.26"/>
+  </linearGradient>
+  <linearGradient id="ar2-serpent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#3FD0C9"/>
+    <stop offset="55%" stop-color="#4ABDF0"/>
+    <stop offset="100%" stop-color="#5AA9FF"/>
+  </linearGradient>
+  <linearGradient id="ar2-sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F1EBDD" stop-opacity="0"/>
+    <stop offset="45%" stop-color="#3FD0C9" stop-opacity="0.06"/>
+    <stop offset="52%" stop-color="#F1EBDD" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F1EBDD" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="ar2-clip"><rect width="394" height="252" rx="12"/></clipPath>
+</defs>
+<style>
+
+  .tm-sheen { animation: tmSweep 8s cubic-bezier(0.35, 0, 0.25, 1) -4s infinite; }
+  @keyframes tmSweep {
+    0%, 16% { transform: translateX(-160px); opacity: 0; }
+    26% { opacity: 1; }
+    58% { transform: translateX(460px); opacity: 0; }
+    100% { transform: translateX(460px); opacity: 0; }
+  }
+  .tm-dot { animation: tmP 4s ease-in-out infinite; }
+  @keyframes tmP { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<g clip-path="url(#ar2-clip)">
+  <rect width="394" height="252" fill="url(#ar2-bg)"/>
+  <text x="22" y="34" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.1" fill="#3FD0C9">TEAM &amp; ORGANIZING</text>
+  <line x1="22" y1="45" x2="372" y2="45" stroke="#F1EBDD" stroke-opacity="0.10"/>
+
+  <!-- OWLSEC -->
+  <rect x="20" y="58" width="354" height="68" rx="9" fill="#111A2E" stroke="#3FD0C9" stroke-opacity="0.32" stroke-width="1.1"/>
+  <g transform="translate(50, 92)">
+    <polygon points="0,-13 11,-6 11,6 0,13 -11,6 -11,-6" fill="none" stroke="#3FD0C9" stroke-width="1.6"/>
+    <circle cx="-3.5" cy="-1" r="2" fill="#E4A85C"/>
+    <circle cx="3.5" cy="-1" r="2" fill="#E4A85C"/>
+    <path d="M-3,4 L0,6.5 L3,4" fill="none" stroke="#5AA9FF" stroke-width="1.3"/>
+  </g>
+  <text x="76" y="87" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Bitstream Charter', 'Liberation Serif', serif" font-size="19" font-weight="600" fill="#F1EBDD">OWLSEC</text>
+  <text x="76" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="13" fill="#9FB0CC">Official CTF Team Member</text>
+  <circle class="tm-dot" cx="358" cy="92" r="4" fill="#3FD0C9"/>
+
+  <!-- Cyber-Hacktivators Club -->
+  <rect x="20" y="136" width="354" height="96" rx="9" fill="#111A2E" stroke="#D08A3C" stroke-opacity="0.30" stroke-width="1.1"/>
+  <text x="34" y="162" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Bitstream Charter', 'Liberation Serif', serif" font-size="18" font-weight="600" fill="#F1EBDD">Cyber-Hacktivators Club</text>
+  <text x="34" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12.8" fill="#9FB0CC">Tech &amp; Organizing Team · Since May 2024</text>
+  <line x1="34" y1="194" x2="360" y2="194" stroke="#F1EBDD" stroke-opacity="0.10"/>
+  <text x="32" y="216" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#E4A85C">50 Teams</text>
+  <text x="112" y="216" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3FD0C9">30 Finalists</text>
+  <text x="218" y="216" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9FB0CC">CTFd · OSINT/DFIR</text>
+
+  <rect class="tm-sheen" x="0" y="0" width="120" height="252" fill="url(#ar2-sheen)" transform="skewX(-18)"/>
+  <rect x="0.75" y="0.75" width="392.5" height="250.5" rx="11.5" fill="none" stroke="url(#ar2-rim)" stroke-width="1.2"/>
+</g>
+</svg>

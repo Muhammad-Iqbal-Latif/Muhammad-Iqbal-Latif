@@ -1,0 +1,6 @@
+# Runtime requirements for scripts/build_assets.py and scripts/generate_dashboard.py
+# Zero external runtime packages required — uses Python 3.10+ standard library only
+# (urllib.request, json, xml.etree.ElementTree, datetime, math, pathlib).
+#
+# Optional local QA / rendering inspection dependencies:
+# pillow>=10.0.0

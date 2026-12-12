@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+<title id="t">DeepGuard — npm Supply Chain Security Analyser</title>
+<desc id="d">Flagship final year project architectural card showing npm diff, static and dynamic analysis, CodeBERT ML, and attack-chain triage.</desc>
+<defs>
+  <linearGradient id="dg-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#111A2E"/>
+    <stop offset="48%" stop-color="#0A0F1C"/>
+    <stop offset="100%" stop-color="#060A14"/>
+  </linearGradient>
+  <linearGradient id="dg-rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3FD0C9" stop-opacity="0.30"/>
+    <stop offset="35%" stop-color="#F1EBDD" stop-opacity="0.11"/>
+    <stop offset="72%" stop-color="#5AA9FF" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#D08A3C" stop-opacity="0.26"/>
+  </linearGradient>
+  <linearGradient id="dg-serpent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#3FD0C9"/>
+    <stop offset="55%" stop-color="#4ABDF0"/>
+    <stop offset="100%" stop-color="#5AA9FF"/>
+  </linearGradient>
+  <linearGradient id="dg-sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#F1EBDD" stop-opacity="0"/>
+    <stop offset="45%" stop-color="#3FD0C9" stop-opacity="0.06"/>
+    <stop offset="52%" stop-color="#F1EBDD" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F1EBDD" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="dg-glow" cx="620" cy="60" r="240" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#3FD0C9" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="dg-clip"><rect width="760" height="290" rx="14"/></clipPath>
+</defs>
+<style>
+
+  .dg-pipe { stroke-dasharray: 0.18 0.82; animation: dgFlow 5s linear infinite; }
+  @keyframes dgFlow { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+  .dg-node-1 { animation: dgNode 10s ease-in-out -0.0s infinite; }
+  .dg-node-2 { animation: dgNode 10s ease-in-out -2.5s infinite; }
+  .dg-node-3 { animation: dgNode 10s ease-in-out -5.0s infinite; }
+  .dg-node-4 { animation: dgNode 10s ease-in-out -7.5s infinite; }
+  @keyframes dgNode {
+    0%, 100% { opacity: 0.32; }
+    20% { opacity: 1; }
+    45% { opacity: 0.32; }
+  }
+  .dg-sheen { animation: dgSweep 10s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
+  @keyframes dgSweep {
+    0%, 18% { transform: translateX(-220px); opacity: 0; }
+    28% { opacity: 1; }
+    56% { transform: translateX(840px); opacity: 0; }
+    100% { transform: translateX(840px); opacity: 0; }
+  }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<g clip-path="url(#dg-clip)">
+  <rect width="760" height="290" fill="url(#dg-bg)"/>
+  <rect width="760" height="290" fill="url(#dg-glow)"/>
+
+  <!-- Top Header Strip -->
+  <rect x="30" y="26" width="242" height="34" rx="7" fill="#17233D" stroke="#D08A3C" stroke-opacity="0.48" stroke-width="1.1"/>
+  <circle cx="48" cy="43" r="4.2" fill="#E4A85C"/>
+  <text x="62" y="51" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="21.5" fill="#E4A85C">FLAGSHIP · FYP</text>
+  <text x="730" y="51" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="21.5" fill="#7A8EAD">2026 – Present</text>
+
+  <!-- Title & Concise Summary -->
+  <text x="30" y="102" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Bitstream Charter', 'Liberation Serif', serif" font-size="34" font-weight="600" fill="#F1EBDD">DeepGuard</text>
+  <text x="220" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="22" fill="#3FD0C9">npm Supply Chain Security Analyser</text>
+  <text x="30" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="21.5" fill="#9FB0CC">Explainable detection of malicious package updates for faster triage</text>
+
+  <!-- Animated Pipeline Spine Behind Nodes -->
+  <path d="M193,202 H567" fill="none" stroke="#3FD0C9" stroke-opacity="0.28" stroke-width="3"/>
+  <path class="dg-pipe" pathLength="1" d="M193,202 H567" fill="none" stroke="url(#dg-serpent)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- 4 Pipeline Stage Nodes -->
+  <g><rect x="27" y="158" width="166" height="90" rx="10" fill="#17233D" stroke="#3FD0C9" stroke-opacity="0.34" stroke-width="1.2"/><rect class="dg-node-1" x="41" y="159.5" width="138" height="3" rx="1.5" fill="#3FD0C9"/><circle cx="47" cy="185" r="4.0" fill="#3FD0C9"/><text x="59" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="22" font-weight="600" fill="#F1EBDD">npm Diff</text><text x="43" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="21.5" fill="#9FB0CC">Code Delta</text></g><g><rect x="207" y="158" width="166" height="90" rx="10" fill="#17233D" stroke="#5AA9FF" stroke-opacity="0.34" stroke-width="1.2"/><rect class="dg-node-2" x="221" y="159.5" width="138" height="3" rx="1.5" fill="#5AA9FF"/><circle cx="227" cy="185" r="4.0" fill="#5AA9FF"/><text x="239" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="22" font-weight="600" fill="#F1EBDD">Analysis</text><text x="223" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="21.5" fill="#9FB0CC">Static &amp; Dyn</text></g><g><rect x="387" y="158" width="166" height="90" rx="10" fill="#17233D" stroke="#3FD0C9" stroke-opacity="0.34" stroke-width="1.2"/><rect class="dg-node-3" x="401" y="159.5" width="138" height="3" rx="1.5" fill="#3FD0C9"/><circle cx="407" cy="185" r="4.0" fill="#3FD0C9"/><text x="419" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="22" font-weight="600" fill="#F1EBDD">CodeBERT</text><text x="403" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="21.5" fill="#9FB0CC">Explain ML</text></g><g><rect x="567" y="158" width="166" height="90" rx="10" fill="#17233D" stroke="#E4A85C" stroke-opacity="0.34" stroke-width="1.2"/><rect class="dg-node-4" x="581" y="159.5" width="138" height="3" rx="1.5" fill="#E4A85C"/><circle cx="587" cy="185" r="4.0" fill="#E4A85C"/><text x="599" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="22" font-weight="600" fill="#F1EBDD">Triage</text><text x="583" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="21.5" fill="#9FB0CC">Chain Score</text></g>
+
+  <!-- Bottom Accent Line -->
+  <rect class="dg-sheen" x="0" y="0" width="160" height="290" fill="url(#dg-sheen)" transform="skewX(-18)"/>
+  <rect x="0.75" y="0.75" width="758.5" height="288.5" rx="13.5" fill="none" stroke="url(#dg-rim)" stroke-width="1.4"/>
+</g>
+</svg>
