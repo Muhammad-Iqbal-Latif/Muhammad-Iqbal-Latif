@@ -1,35 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 392" width="394" height="392" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 382" width="394" height="382" role="img" aria-labelledby="t d">
 <title id="t">Top GitHub Repositories</title>
-<desc id="d">Pinned and top-starred repositories with primary language, stars, forks, and recent update timestamp.</desc>
+<desc id="d">Pinned and top-starred repositories with primary language, stars, forks, and recent updates.</desc>
 <defs>
   <linearGradient id="rp-bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#111A2E"/>
-    <stop offset="48%" stop-color="#0A0F1C"/>
-    <stop offset="100%" stop-color="#060A14"/>
+    <stop offset="0%" stop-color="#F7F0E1"/>
+    <stop offset="68%" stop-color="#F2E8D3"/>
+    <stop offset="100%" stop-color="#E8D8B9"/>
   </linearGradient>
   <linearGradient id="rp-rim" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#3FD0C9" stop-opacity="0.30"/>
-    <stop offset="35%" stop-color="#F1EBDD" stop-opacity="0.11"/>
-    <stop offset="72%" stop-color="#5AA9FF" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#D08A3C" stop-opacity="0.26"/>
+    <stop offset="0%" stop-color="#0B1F3A" stop-opacity="0.32"/>
+    <stop offset="50%" stop-color="#4A5F7A" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#FF7A1A" stop-opacity="0.45"/>
   </linearGradient>
-  <linearGradient id="rp-serpent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3FD0C9"/>
-    <stop offset="55%" stop-color="#4ABDF0"/>
-    <stop offset="100%" stop-color="#5AA9FF"/>
+  <linearGradient id="rp-navy-accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0B1F3A"/>
+    <stop offset="68%" stop-color="#4A5F7A"/>
+    <stop offset="100%" stop-color="#FF7A1A"/>
   </linearGradient>
   <linearGradient id="rp-sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#F1EBDD" stop-opacity="0"/>
-    <stop offset="45%" stop-color="#3FD0C9" stop-opacity="0.06"/>
-    <stop offset="52%" stop-color="#F1EBDD" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="#F1EBDD" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#F7F0E1" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#F7F0E1" stop-opacity="0.45"/>
+    <stop offset="54%" stop-color="#FF7A1A" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F7F0E1" stop-opacity="0"/>
   </linearGradient>
-  <clipPath id="rp-clip"><rect width="394" height="392" rx="12"/></clipPath>
+  <clipPath id="rp-clip"><rect width="394" height="382" rx="12"/></clipPath>
 </defs>
 <style>
 
-  .rp-sheen { animation: rpSweep 10s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
-  @keyframes rpSweep {
+  .rp-sheen { animation: rpSw 10s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
+  @keyframes rpSw {
     0%, 20% { transform: translateX(-160px); opacity: 0; }
     30% { opacity: 1; }
     52% { transform: translateX(460px); opacity: 0; }
@@ -38,11 +37,11 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <g clip-path="url(#rp-clip)">
-  <rect width="394" height="392" fill="url(#rp-bg)"/>
-  <text x="18" y="34" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" letter-spacing="1.0" fill="#E4A85C">TOP REPOSITORIES</text>
-  <text x="376" y="34" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">PINNED &amp; STARRED</text>
-  <line x1="18" y1="46" x2="376" y2="46" stroke="#F1EBDD" stroke-opacity="0.10"/>
-  <g><rect x="18" y="58" width="358" height="72" rx="9" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.10" stroke-width="1"/><rect x="18" y="68" width="3" height="52" rx="1.5" fill="#3FD0C9"/><text x="30" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="13.8" font-weight="600" fill="#F1EBDD">htb-writeups</text><text x="30" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12" fill="#9FB0CC">Hack The Box writeups in Markdown covering…</text><circle cx="34" cy="117" r="3.6" fill="#3FD0C9"/><text x="44" y="121" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">Code</text><text x="150" y="121" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#E4A85C">★ 54</text><text x="218" y="121" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#5AA9FF">⑂ 0</text><text x="366" y="121" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">17h ago</text><rect class="rp-sheen" x="18" y="58" width="96" height="72" fill="url(#rp-sheen)" transform="skewX(-18)" style="animation-delay:-0.0s"/></g><g><rect x="18" y="140" width="358" height="72" rx="9" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.10" stroke-width="1"/><rect x="18" y="150" width="3" height="52" rx="1.5" fill="#3FD0C9"/><text x="30" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="13.8" font-weight="600" fill="#F1EBDD">SecureApp-Sprint-DOLOS</text><text x="30" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12" fill="#9FB0CC">Security tooling and engineering repository.</text><circle cx="34" cy="199" r="3.6" fill="#3FD0C9"/><text x="44" y="203" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">Python</text><text x="150" y="203" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#E4A85C">★ 0</text><text x="218" y="203" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#5AA9FF">⑂ 0</text><text x="366" y="203" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><rect class="rp-sheen" x="18" y="140" width="96" height="72" fill="url(#rp-sheen)" transform="skewX(-18)" style="animation-delay:-2.5s"/></g><g><rect x="18" y="222" width="358" height="72" rx="9" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.10" stroke-width="1"/><rect x="18" y="232" width="3" height="52" rx="1.5" fill="#3FD0C9"/><text x="30" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="13.8" font-weight="600" fill="#F1EBDD">siteFA23-BCT-026</text><text x="30" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12" fill="#9FB0CC">DEV-ops LAB MID</text><circle cx="34" cy="281" r="3.6" fill="#3FD0C9"/><text x="44" y="285" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">Dockerfile</text><text x="150" y="285" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#E4A85C">★ 0</text><text x="218" y="285" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#5AA9FF">⑂ 0</text><text x="366" y="285" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><rect class="rp-sheen" x="18" y="222" width="96" height="72" fill="url(#rp-sheen)" transform="skewX(-18)" style="animation-delay:-5.0s"/></g><g><rect x="18" y="304" width="358" height="72" rx="9" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.10" stroke-width="1"/><rect x="18" y="314" width="3" height="52" rx="1.5" fill="#3FD0C9"/><text x="30" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="13.8" font-weight="600" fill="#F1EBDD">CYC386-Quiz1-FA23-BCT-0…</text><text x="30" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12" fill="#9FB0CC">Security tooling and engineering repository.</text><circle cx="34" cy="363" r="3.6" fill="#3FD0C9"/><text x="44" y="367" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">Code</text><text x="150" y="367" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#E4A85C">★ 0</text><text x="218" y="367" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#5AA9FF">⑂ 0</text><text x="366" y="367" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><rect class="rp-sheen" x="18" y="304" width="96" height="72" fill="url(#rp-sheen)" transform="skewX(-18)" style="animation-delay:-7.5s"/></g>
-  <rect x="0.75" y="0.75" width="392.5" height="390.5" rx="11.5" fill="none" stroke="url(#rp-rim)" stroke-width="1.2"/>
+  <rect width="394" height="382" fill="url(#rp-bg)"/>
+  <text x="18" y="33" font-family="'JetBrainsMono NF', 'Cascadia Code NF', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.0" fill="#0B1F3A">IV · TOP REPOSITORIES</text>
+  <text x="376" y="33" text-anchor="end" font-family="'JetBrainsMono NF', 'Cascadia Code NF', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4A5F7A">PINNED &amp; STARRED</text>
+  <line x1="18" y1="44" x2="376" y2="44" stroke="#B5B1A5" stroke-width="1"/>
+  <rect x="20" y="92" width="354" height="176" rx="10" fill="#E8D8B9" stroke="#B5B1A5" stroke-width="1"/><polygon points="197,124 211,132 211,148 197,156 183,148 183,132" fill="#0B1F3A" stroke="#FF7A1A" stroke-width="1.6"/><text x="197" y="180" text-anchor="middle" font-family="'Bitstream Charter', 'C059', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="18" font-weight="700" fill="#0B1F3A">Awaiting Repository Sync</text><text x="197" y="206" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">Pinned and top-starred repos</text><text x="197" y="225" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">render automatically on the</text><text x="197" y="244" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">first GitHub Actions run.</text>
+  <rect x="0.75" y="0.75" width="392.5" height="380.5" rx="11.5" fill="none" stroke="url(#rp-rim)" stroke-width="1.3"/>
 </g>
 </svg>

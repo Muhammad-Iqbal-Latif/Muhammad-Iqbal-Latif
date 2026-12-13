@@ -1,45 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 392" width="394" height="392" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 382" width="394" height="382" role="img" aria-labelledby="t d">
 <title id="t">Recent Public GitHub Activity</title>
-<desc id="d">Animated vertical timeline of the latest public commits, pull requests, issues, and releases.</desc>
+<desc id="d">Vertical timeline of recent public commits, pull requests, issues, and releases.</desc>
 <defs>
   <linearGradient id="ac-bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#111A2E"/>
-    <stop offset="48%" stop-color="#0A0F1C"/>
-    <stop offset="100%" stop-color="#060A14"/>
+    <stop offset="0%" stop-color="#F7F0E1"/>
+    <stop offset="68%" stop-color="#F2E8D3"/>
+    <stop offset="100%" stop-color="#E8D8B9"/>
   </linearGradient>
   <linearGradient id="ac-rim" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#3FD0C9" stop-opacity="0.30"/>
-    <stop offset="35%" stop-color="#F1EBDD" stop-opacity="0.11"/>
-    <stop offset="72%" stop-color="#5AA9FF" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#D08A3C" stop-opacity="0.26"/>
+    <stop offset="0%" stop-color="#0B1F3A" stop-opacity="0.32"/>
+    <stop offset="50%" stop-color="#4A5F7A" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#FF7A1A" stop-opacity="0.45"/>
   </linearGradient>
-  <linearGradient id="ac-serpent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3FD0C9"/>
-    <stop offset="55%" stop-color="#4ABDF0"/>
-    <stop offset="100%" stop-color="#5AA9FF"/>
+  <linearGradient id="ac-navy-accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0B1F3A"/>
+    <stop offset="68%" stop-color="#4A5F7A"/>
+    <stop offset="100%" stop-color="#FF7A1A"/>
   </linearGradient>
   <linearGradient id="ac-sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#F1EBDD" stop-opacity="0"/>
-    <stop offset="45%" stop-color="#3FD0C9" stop-opacity="0.06"/>
-    <stop offset="52%" stop-color="#F1EBDD" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="#F1EBDD" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#F7F0E1" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#F7F0E1" stop-opacity="0.45"/>
+    <stop offset="54%" stop-color="#FF7A1A" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#F7F0E1" stop-opacity="0"/>
   </linearGradient>
-  <clipPath id="ac-clip"><rect width="394" height="392" rx="12"/></clipPath>
+  <clipPath id="ac-clip"><rect width="394" height="382" rx="12"/></clipPath>
 </defs>
 <style>
 
-  .ac-flow { stroke-dasharray: 0.22 0.78; animation: acSlide 8s linear infinite; }
-  @keyframes acSlide { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
-  .ac-nd { animation: acPulse 4s ease-in-out infinite; }
-  @keyframes acPulse { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.42; } }
+  .ac-flow { stroke-dasharray: 0.22 0.78; animation: acS 8s linear infinite; }
+  @keyframes acS { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+  .ac-nd { animation: acP 4s ease-in-out infinite; }
+  @keyframes acP { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <g clip-path="url(#ac-clip)">
-  <rect width="394" height="392" fill="url(#ac-bg)"/>
-  <text x="18" y="34" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" letter-spacing="1.0" fill="#3FD0C9">RECENT ACTIVITY</text>
-  <text x="376" y="34" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">PUBLIC TIMELINE</text>
-  <line x1="18" y1="46" x2="376" y2="46" stroke="#F1EBDD" stroke-opacity="0.10"/>
-  <path d="M28,74 V260" stroke="#3FD0C9" stroke-opacity="0.24" stroke-width="2" fill="none"/><path class="ac-flow" pathLength="1" d="M28,74 V260" stroke="url(#ac-serpent)" stroke-width="2.6" stroke-linecap="round" fill="none"/><g><circle class="ac-nd" cx="28" cy="74" r="8.5" fill="#3FD0C9" opacity="0.18" style="animation-delay:-0.0s"/><circle cx="28" cy="74" r="4.2" fill="#0A0F1C" stroke="#3FD0C9" stroke-width="2"/><rect x="46" y="55" width="330" height="50" rx="8" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.09" stroke-width="1"/><text x="58" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F1EBDD">Push (1)<tspan fill="#7A8EAD"> · </tspan><tspan fill="#3FD0C9">Muhammad-Iqbal-La…</tspan></text><text x="366" y="73" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">17h ago</text><text x="58" y="93" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">main: Updated repository</text></g><g><circle class="ac-nd" cx="28" cy="136" r="8.5" fill="#3FD0C9" opacity="0.18" style="animation-delay:-0.8s"/><circle cx="28" cy="136" r="4.2" fill="#0A0F1C" stroke="#3FD0C9" stroke-width="2"/><rect x="46" y="117" width="330" height="50" rx="8" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.09" stroke-width="1"/><text x="58" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F1EBDD">Push (1)<tspan fill="#7A8EAD"> · </tspan><tspan fill="#3FD0C9">jenkins-selenium…</tspan></text><text x="366" y="135" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><text x="58" y="155" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">main: Updated repository</text></g><g><circle class="ac-nd" cx="28" cy="198" r="8.5" fill="#3FD0C9" opacity="0.18" style="animation-delay:-1.6s"/><circle cx="28" cy="198" r="4.2" fill="#0A0F1C" stroke="#3FD0C9" stroke-width="2"/><rect x="46" y="179" width="330" height="50" rx="8" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.09" stroke-width="1"/><text x="58" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F1EBDD">Push (1)<tspan fill="#7A8EAD"> · </tspan><tspan fill="#3FD0C9">jenkins-selenium…</tspan></text><text x="366" y="197" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><text x="58" y="217" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">main: Updated repository</text></g><g><circle class="ac-nd" cx="28" cy="260" r="8.5" fill="#3FD0C9" opacity="0.18" style="animation-delay:-2.4s"/><circle cx="28" cy="260" r="4.2" fill="#0A0F1C" stroke="#3FD0C9" stroke-width="2"/><rect x="46" y="241" width="330" height="50" rx="8" fill="#111A2E" stroke="#F1EBDD" stroke-opacity="0.09" stroke-width="1"/><text x="58" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F1EBDD">Push (1)<tspan fill="#7A8EAD"> · </tspan><tspan fill="#3FD0C9">jenkins-selenium…</tspan></text><text x="366" y="259" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#7A8EAD">2d ago</text><text x="58" y="279" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9FB0CC">main: Updated repository</text></g>
-  <rect x="0.75" y="0.75" width="392.5" height="390.5" rx="11.5" fill="none" stroke="url(#ac-rim)" stroke-width="1.2"/>
+  <rect width="394" height="382" fill="url(#ac-bg)"/>
+  <text x="18" y="33" font-family="'JetBrainsMono NF', 'Cascadia Code NF', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.0" fill="#0B1F3A">III · RECENT ACTIVITY</text>
+  <text x="376" y="33" text-anchor="end" font-family="'JetBrainsMono NF', 'Cascadia Code NF', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4A5F7A">TIMELINE</text>
+  <line x1="18" y1="44" x2="376" y2="44" stroke="#B5B1A5" stroke-width="1"/>
+  <rect x="20" y="92" width="354" height="176" rx="10" fill="#E8D8B9" stroke="#B5B1A5" stroke-width="1"/><circle class="ac-nd" cx="197" cy="138" r="13" fill="#FF7A1A" opacity="0.22"/><circle cx="197" cy="138" r="5" fill="#0B1F3A"/><text x="197" y="176" text-anchor="middle" font-family="'Bitstream Charter', 'C059', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="18" font-weight="700" fill="#0B1F3A">Awaiting Workflow Sync</text><text x="197" y="202" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">Scheduled Actions pull your latest</text><text x="197" y="221" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">commits, PRs, issues, and releases</text><text x="197" y="240" text-anchor="middle" font-family="'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4A5F7A">automatically every 6 hours.</text>
+  <rect x="0.75" y="0.75" width="392.5" height="380.5" rx="11.5" fill="none" stroke="url(#ac-rim)" stroke-width="1.3"/>
 </g>
 </svg>

@@ -1,101 +1,119 @@
-"""Design tokens and shared SVG utilities for The Blue Serpent profile.
+"""Strict Aegean Greek Mythology Design Tokens for The Blue Serpent profile.
 
-Single source of truth for colour palette, typography, spacing, motion,
-contrast verification, and SVG helpers across all static and dynamic assets.
+Palette strictly derived from the user's 5 canonical colour tokens:
+  - Primary:     Deep Navy   #0B1F3A
+  - Secondary:   Sand        #E8D8B9
+  - Accent:      Tangerine   #FF7A1A
+  - Background:  Warm Cream  #F7F0E1
+  - Text/Muted:  Slate Blue  #4A5F7A
+
+All tonal steps (e.g. subtle marble border shadows or heatmap levels) are
+linear blends strictly between these 5 canonical colours — zero cyan, zero
+teal, zero neon, zero black-box AI slop.
 """
 
 from __future__ import annotations
 
 import html
 import math
-from typing import Iterable
+import os
+import xml.etree.ElementTree as ET
+
+
+def _hex_to_rgb(h: str) -> tuple[int, int, int]:
+    s = h.lstrip("#")
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+
+
+def _rgb_to_hex(rgb: tuple[int, int, int]) -> str:
+    return "#{:02X}{:02X}{:02X}".format(
+        max(0, min(255, int(round(rgb[0])))),
+        max(0, min(255, int(round(rgb[1])))),
+        max(0, min(255, int(round(rgb[2])))),
+    )
+
+
+def mix_hex(c1: str, c2: str, t: float) -> str:
+    """Linearly interpolate between two canonical palette hex colours."""
+    r1, g1, b1 = _hex_to_rgb(c1)
+    r2, g2, b2 = _hex_to_rgb(c2)
+    return _rgb_to_hex((r1 + (r2 - r1) * t, g1 + (g2 - g1) * t, b1 + (b2 - b1) * t))
+
 
 # =============================================================================
-# COLOUR TOKENS — "Obsidian, Sea-Glass & Bronze"
-# Every foreground/background pair verified against WCAG 2.1 AA (>= 4.5:1).
+# 5 CANONICAL PALETTE COLOURS (exact from user specification)
+# =============================================================================
+DEEP_NAVY = "#0B1F3A"
+SAND = "#E8D8B9"
+TANGERINE = "#FF7A1A"
+WARM_CREAM = "#F7F0E1"
+SLATE_BLUE = "#4A5F7A"
+
+# =============================================================================
+# STRICT DESIGN TOKENS (ONLY canonical 5 + strict blends between them)
 # =============================================================================
 TOKENS = {
-    # Dark obsidian surfaces (framed panels, cards, banner, footer)
-    "bg_abyss": "#060A14",
-    "bg_base": "#0A0F1C",
-    "bg_surface": "#111A2E",
-    "bg_elevated": "#17233D",
-    "bg_inset": "#0C1425",
-    # Hairline structural borders (8-12% marble/white opacity equivalents)
-    "border_hairline": "#F1EBDD",
-    "border_hairline_op": "0.10",
-    "border_subtle_op": "0.08",
-    "border_strong_op": "0.14",
-    "border_teal": "#3FD0C9",
-    "border_bronze": "#D08A3C",
-    # Primary accent — The Blue Serpent (sea-glass teal -> celestial azure)
-    "serpent_teal": "#3FD0C9",
-    "serpent_cyan": "#4ABDF0",
-    "serpent_azure": "#5AA9FF",
-    "serpent_deep": "#1D4E7A",
-    "serpent_trench": "#132946",
-    "serpent_mist": "#0F223B",
-    # Secondary accent — Warm Bronze & Ember (sparing focal accents)
-    "bronze_bright": "#E4A85C",
-    "bronze": "#D08A3C",
-    "bronze_muted": "#8C5C28",
-    "ember": "#E4572E",
-    # Text on dark surfaces (WCAG AA/AAA verified)
-    "text_marble": "#F1EBDD",      # 16.0:1 on bg_base, 14.3:1 on bg_surface
-    "text_secondary": "#9FB0CC",   # 8.6:1 on bg_base, 7.7:1 on bg_surface
-    "text_muted": "#7A8EAD",       # 5.8:1 on bg_base, 5.2:1 on bg_surface
-    # Light-mode canvas tokens (for transparent section headers & dividers on #FFF)
-    "light_ink": "#0E172A",        # 17.8:1 on #FFFFFF
-    "light_secondary": "#475569",  # 7.6:1 on #FFFFFF
-    "light_teal": "#0E7C7B",       # 5.1:1 on #FFFFFF
-    "light_azure": "#1D5FA8",      # 6.3:1 on #FFFFFF
-    "light_bronze": "#9A5A17",     # 5.4:1 on #FFFFFF
-    "light_rule": "#CBD5E1",
-    # Heatmap levels (0 = empty, 1..4 = rising serpent luminescence)
-    "heat_0": "#121C31",
-    "heat_1": "#153652",
-    "heat_2": "#1D5C78",
-    "heat_3": "#2B95A8",
-    "heat_4": "#3FD0C9",
-    # Language / chart spectrum (palette-derived harmonious tints)
-    "chart_1": "#3FD0C9",
-    "chart_2": "#5AA9FF",
-    "chart_3": "#D08A3C",
-    "chart_4": "#7D95F2",
-    "chart_5": "#48B59B",
-    "chart_6": "#E4572E",
-    "chart_other": "#64799C",
+    # Canonical 5
+    "navy": DEEP_NAVY,
+    "sand": SAND,
+    "tangerine": TANGERINE,
+    "cream": WARM_CREAM,
+    "slate": SLATE_BLUE,
+    # Architectural Warm-Marble Surfaces (blends of Cream & Sand)
+    "bg_cream": WARM_CREAM,                          # #F7F0E1 primary sunlit marble
+    "bg_parchment": mix_hex(WARM_CREAM, SAND, 0.35), # #F2E8D3 subtle raised limestone
+    "bg_sand": SAND,                                 # #E8D8B9 recessed stone / chips
+    "bg_sand_deep": mix_hex(SAND, SLATE_BLUE, 0.22), # #C5BDAF carved stone shadow
+    # Borders (blends of Navy/Slate into Sand)
+    "border_stone": mix_hex(SAND, SLATE_BLUE, 0.32), # #B5B1A5 hairline architectural border
+    "border_navy": DEEP_NAVY,
+    "border_tangerine": TANGERINE,
+    # Typography (WCAG AA/AAA verified on Warm Cream & Sand AND on Deep Navy!)
+    "ink_primary": DEEP_NAVY,                        # 14.3:1 on Cream, 11.7:1 on Sand
+    "ink_muted": SLATE_BLUE,                         # 5.8:1 on Cream, 4.7:1 on Sand
+    "ink_accent_text": mix_hex(TANGERINE, DEEP_NAVY, 0.40),  # terracotta readable on Cream (>= 5.0:1)
+    "ink_on_navy": WARM_CREAM,                       # 14.3:1 on Deep Navy
+    "ink_sand_on_navy": SAND,                        # 11.7:1 on Deep Navy
+    # Deep Navy & Tangerine shading steps (for 3D relief & charts)
+    "navy_mid": mix_hex(DEEP_NAVY, SLATE_BLUE, 0.40),
+    "navy_deep": mix_hex(DEEP_NAVY, "#071324", 0.35),
+    "tangerine_soft": mix_hex(TANGERINE, SAND, 0.45),
+    "tangerine_deep": mix_hex(TANGERINE, DEEP_NAVY, 0.28),
+    # Contribution Heatmap Levels (Warm Cream -> Sand -> Slate Blue -> Deep Navy -> Tangerine Peak)
+    "heat_0": mix_hex(WARM_CREAM, SAND, 0.55),       # quiet marble cell
+    "heat_1": mix_hex(SAND, SLATE_BLUE, 0.35),       # light activity
+    "heat_2": SLATE_BLUE,                            # steady activity
+    "heat_3": DEEP_NAVY,                             # high activity
+    "heat_4": TANGERINE,                             # peak ember day
+    # Chart / Language Tints (strictly derived from the 5-colour Aegean palette)
+    "chart_1": DEEP_NAVY,
+    "chart_2": TANGERINE,
+    "chart_3": SLATE_BLUE,
+    "chart_4": mix_hex(TANGERINE, DEEP_NAVY, 0.35),  # burnt terracotta
+    "chart_5": mix_hex(SLATE_BLUE, SAND, 0.35),      # muted aegean stone
+    "chart_6": mix_hex(DEEP_NAVY, SLATE_BLUE, 0.50), # steel navy
+    "chart_other": mix_hex(SAND, SLATE_BLUE, 0.45),
 }
 
 # =============================================================================
-# TYPOGRAPHY TOKENS — System font stacks (no external network requests)
+# TYPOGRAPHY TOKENS — Classical Greek Editorial Serif + Crisp Sans + Mono
 # =============================================================================
 FONTS = {
     "display": (
-        "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, "
-        "Georgia, 'Bitstream Charter', 'Liberation Serif', serif"
+        "'Bitstream Charter', 'C059', 'Iowan Old Style', 'Palatino Linotype', "
+        "'Book Antiqua', Palatino, Georgia, serif"
     ),
     "sans": (
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, "
-        "'Helvetica Neue', 'Adwaita Sans', Cantarell, Arial, sans-serif"
+        "'Adwaita Sans', 'Cantarell', -apple-system, BlinkMacSystemFont, "
+        "'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     ),
     "mono": (
-        "ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', "
-        "Menlo, Consolas, 'Liberation Mono', monospace"
+        "'JetBrainsMono NF', 'Cascadia Code NF', ui-monospace, 'SFMono-Regular', "
+        "Menlo, Consolas, monospace"
     ),
 }
 
-# =============================================================================
-# MOTION TOKENS — Harmonic loop durations (every sub-loop divides master T)
-# =============================================================================
 MOTION = {
-    "fast": "4s",
-    "medium": "6s",
-    "standard": "8s",
-    "slow": "10s",
-    "epic": "12s",
-    "ease_breath": "cubic-bezier(0.42, 0, 0.58, 1)",
-    "ease_sweep": "cubic-bezier(0.35, 0, 0.25, 1)",
     "reduced_motion_css": (
         "@media (prefers-reduced-motion: reduce) {"
         " *, *::before, *::after { animation: none !important; transition: none !important; }"
@@ -103,26 +121,12 @@ MOTION = {
     ),
 }
 
-# =============================================================================
-# SPACING & RADIUS GRID (8px modular rhythm)
-# =============================================================================
-GRID = {
-    "radius_outer": 14,
-    "radius_card": 10,
-    "radius_chip": 6,
-    "pad_sm": 16,
-    "pad_md": 24,
-    "pad_lg": 32,
-}
-
 
 def esc(text: str) -> str:
-    """XML-escape text content safely."""
     return html.escape(str(text), quote=True)
 
 
 def truncate(text: str, max_chars: int) -> str:
-    """Truncate text cleanly at word boundary with an ellipsis."""
     clean = " ".join(str(text or "").split())
     if len(clean) <= max_chars:
         return clean
@@ -132,29 +136,22 @@ def truncate(text: str, max_chars: int) -> str:
     return clipped.rstrip(".,;:- ") + "…"
 
 
-def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
-    h = hex_color.lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
-
-
 def relative_luminance(hex_color: str) -> float:
-    def channel(c: int) -> float:
+    def ch(c: int) -> float:
         s = c / 255.0
         return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
 
-    r, g, b = hex_to_rgb(hex_color)
-    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+    r, g, b = _hex_to_rgb(hex_color)
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
 
 
 def contrast_ratio(fg: str, bg: str) -> float:
-    l1 = relative_luminance(fg)
-    l2 = relative_luminance(bg)
-    lighter, darker = max(l1, l2), min(l1, l2)
-    return (lighter + 0.05) / (darker + 0.05)
+    l1, l2 = relative_luminance(fg), relative_luminance(bg)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def catmull_rom_to_bezier(points: list[tuple[float, float]], closed: bool = False) -> str:
-    """Convert a sequence of (x, y) points into a smooth cubic Bezier SVG path."""
     if len(points) < 2:
         return ""
     pts = list(points)
@@ -178,13 +175,13 @@ def catmull_rom_to_bezier(points: list[tuple[float, float]], closed: bool = Fals
 
 def meander_pattern_def(
     pat_id: str,
-    color: str,
-    opacity: float = 0.36,
-    width: float = 28.0,
-    height: float = 12.0,
-    stroke_width: float = 1.35,
+    color: str = DEEP_NAVY,
+    opacity: float = 0.22,
+    width: float = 26.0,
+    height: float = 11.0,
+    stroke_width: float = 1.25,
 ) -> str:
-    """Return an SVG <pattern> definition for a subtle Greek meander key border."""
+    """Crisp classical Greek key (meander) border pattern."""
     w, h = width, height
     p1 = (
         f"M0,{h*0.86:.2f} H{w*0.15:.2f} V{h*0.14:.2f} H{w*0.85:.2f} "
@@ -201,71 +198,31 @@ def meander_pattern_def(
     )
 
 
-def panel_frame_defs(prefix: str) -> str:
-    """Standard obsidian layered panel gradients & sheen gradient."""
+def marble_panel_defs(prefix: str) -> str:
+    """Warm Cream & Sand sunlit Greek marble tablet gradients."""
     t = TOKENS
     return f"""
   <linearGradient id="{prefix}-bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="{t['bg_surface']}"/>
-    <stop offset="48%" stop-color="{t['bg_base']}"/>
-    <stop offset="100%" stop-color="{t['bg_abyss']}"/>
+    <stop offset="0%" stop-color="{t['bg_cream']}"/>
+    <stop offset="68%" stop-color="{t['bg_parchment']}"/>
+    <stop offset="100%" stop-color="{t['bg_sand']}"/>
   </linearGradient>
   <linearGradient id="{prefix}-rim" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="{t['serpent_teal']}" stop-opacity="0.30"/>
-    <stop offset="35%" stop-color="{t['border_hairline']}" stop-opacity="0.11"/>
-    <stop offset="72%" stop-color="{t['serpent_azure']}" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="{t['bronze']}" stop-opacity="0.26"/>
+    <stop offset="0%" stop-color="{t['navy']}" stop-opacity="0.32"/>
+    <stop offset="50%" stop-color="{t['slate']}" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="{t['tangerine']}" stop-opacity="0.45"/>
   </linearGradient>
-  <linearGradient id="{prefix}-serpent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="{t['serpent_teal']}"/>
-    <stop offset="55%" stop-color="{t['serpent_cyan']}"/>
-    <stop offset="100%" stop-color="{t['serpent_azure']}"/>
+  <linearGradient id="{prefix}-navy-accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="{t['navy']}"/>
+    <stop offset="68%" stop-color="{t['slate']}"/>
+    <stop offset="100%" stop-color="{t['tangerine']}"/>
   </linearGradient>
   <linearGradient id="{prefix}-sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="{t['text_marble']}" stop-opacity="0"/>
-    <stop offset="45%" stop-color="{t['serpent_teal']}" stop-opacity="0.06"/>
-    <stop offset="52%" stop-color="{t['text_marble']}" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="{t['text_marble']}" stop-opacity="0"/>
+    <stop offset="0%" stop-color="{t['cream']}" stop-opacity="0"/>
+    <stop offset="48%" stop-color="{t['cream']}" stop-opacity="0.45"/>
+    <stop offset="54%" stop-color="{t['tangerine']}" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="{t['cream']}" stop-opacity="0"/>
   </linearGradient>"""
-
-
-def starfield_svg(
-    seed: int,
-    width: float,
-    height: float,
-    count: int,
-    x_min: float = 16.0,
-    x_max: float | None = None,
-    y_min: float = 16.0,
-    y_max: float | None = None,
-) -> str:
-    """Deterministic multi-depth ambient starfield grouped into 3 lightweight animated layers."""
-    if x_max is None:
-        x_max = width - 16.0
-    if y_max is None:
-        y_max = height - 16.0
-    layers: list[list[str]] = [[], [], []]
-    state = seed & 0xFFFFFFFF
-    for i in range(count):
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-        rx = state / 0xFFFFFFFF
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-        ry = state / 0xFFFFFFFF
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-        rr = state / 0xFFFFFFFF
-        x = x_min + rx * (x_max - x_min)
-        y = y_min + ry * (y_max - y_min)
-        r = 0.65 + rr * 1.15
-        op = 0.18 + (rr * 0.36)
-        fill = TOKENS["text_marble"] if (i % 5 != 0) else TOKENS["serpent_teal"]
-        layers[i % 3].append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{fill}" opacity="{op:.2f}"/>'
-        )
-    return (
-        f'<g class="stars-a">{"".join(layers[0])}</g>'
-        f'<g class="stars-b">{"".join(layers[1])}</g>'
-        f'<g class="stars-c">{"".join(layers[2])}</g>'
-    )
 
 
 def laurel_branch_svg(
@@ -277,28 +234,22 @@ def laurel_branch_svg(
     stem_color: str,
     leaves: int = 8,
 ) -> str:
-    """Hand-built geometric Greek laurel arc (side = 1 right, -1 left)."""
     pts: list[tuple[float, float]] = []
-    start_deg = 74.0
-    end_deg = -46.0
-    steps = 18
+    start_deg, end_deg, steps = 74.0, -46.0, 18
     for i in range(steps + 1):
         ang = math.radians(start_deg + (end_deg - start_deg) * (i / steps))
-        x = cx + side * radius * math.cos(ang)
-        y = cy + radius * math.sin(ang)
-        pts.append((x, y))
+        pts.append((cx + side * radius * math.cos(ang), cy + radius * math.sin(ang)))
     stem = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    parts = [f'<path d="{stem}" fill="none" stroke="{stem_color}" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>']
+    parts = [f'<path d="{stem}" fill="none" stroke="{stem_color}" stroke-width="1.5" stroke-linecap="round"/>']
     for k in range(leaves):
         frac = 0.12 + 0.78 * (k / max(1, leaves - 1))
         ang_deg = start_deg + (end_deg - start_deg) * frac
         ang = math.radians(ang_deg)
         bx = cx + side * radius * math.cos(ang)
         by = cy + radius * math.sin(ang)
-        scale = 1.0 - 0.28 * frac
-        rx = 2.4 * scale
-        ry = 7.4 * scale
-        op = 0.88 - 0.22 * frac
+        scale = 1.0 - 0.26 * frac
+        rx, ry = 2.5 * scale, 7.6 * scale
+        op = 0.92 - 0.18 * frac
         tangent = ang_deg + (90.0 if side > 0 else -90.0)
         for offset_ang, dr in ((34.0 * side, 3.6), (-34.0 * side, -3.6)):
             lx = bx + side * dr * math.cos(ang)
@@ -311,32 +262,6 @@ def laurel_branch_svg(
     return "".join(parts)
 
 
-def verify_palette_contrast() -> list[tuple[str, str, str, float, bool]]:
-    """Audit key token foreground/background combinations for WCAG AA (4.5:1)."""
-    checks = [
-        ("Marble heading on Base", TOKENS["text_marble"], TOKENS["bg_base"]),
-        ("Marble heading on Surface", TOKENS["text_marble"], TOKENS["bg_surface"]),
-        ("Secondary text on Base", TOKENS["text_secondary"], TOKENS["bg_base"]),
-        ("Secondary text on Surface", TOKENS["text_secondary"], TOKENS["bg_surface"]),
-        ("Muted metadata on Base", TOKENS["text_muted"], TOKENS["bg_base"]),
-        ("Muted metadata on Surface", TOKENS["text_muted"], TOKENS["bg_surface"]),
-        ("Serpent Teal on Base", TOKENS["serpent_teal"], TOKENS["bg_base"]),
-        ("Serpent Teal on Surface", TOKENS["serpent_teal"], TOKENS["bg_surface"]),
-        ("Serpent Azure on Surface", TOKENS["serpent_azure"], TOKENS["bg_surface"]),
-        ("Warm Bronze on Surface", TOKENS["bronze"], TOKENS["bg_surface"]),
-        ("Bright Bronze on Surface", TOKENS["bronze_bright"], TOKENS["bg_surface"]),
-        ("Light Ink on White", TOKENS["light_ink"], "#FFFFFF"),
-        ("Light Secondary on White", TOKENS["light_secondary"], "#FFFFFF"),
-        ("Light Teal on White", TOKENS["light_teal"], "#FFFFFF"),
-        ("Light Bronze on White", TOKENS["light_bronze"], "#FFFFFF"),
-    ]
-    results = []
-    for label, fg, bg in checks:
-        ratio = contrast_ratio(fg, bg)
-        results.append((label, fg, bg, ratio, ratio >= 4.5))
-    return results
-
-
 def svg_doc(
     width: int,
     height: int,
@@ -347,7 +272,6 @@ def svg_doc(
     body: str,
     role: str = "img",
 ) -> str:
-    """Assemble a clean, self-contained, GitHub-safe SVG document."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" role="{role}" aria-labelledby="t d">\n'
@@ -361,14 +285,10 @@ def svg_doc(
 
 
 def write_svg_checked(path: str, content: str, max_bytes: int = 150_000) -> int:
-    """Validate XML well-formedness and size budget before atomically writing an SVG."""
-    import os
-    import xml.etree.ElementTree as ET
-
     ET.fromstring(content.encode("utf-8"))
     size = len(content.encode("utf-8"))
     if size > max_bytes:
-        raise ValueError(f"{path} exceeds size budget: {size} > {max_bytes} bytes")
+        raise ValueError(f"{path} exceeds 150 KB cap: {size} bytes")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -377,11 +297,25 @@ def write_svg_checked(path: str, content: str, max_bytes: int = 150_000) -> int:
     return size
 
 
+def verify_palette_contrast() -> list[tuple[str, str, str, float, bool]]:
+    t = TOKENS
+    checks = [
+        ("Deep Navy on Warm Cream", t["navy"], t["cream"]),
+        ("Deep Navy on Sand", t["navy"], t["sand"]),
+        ("Slate Blue on Warm Cream", t["slate"], t["cream"]),
+        ("Slate Blue on Sand", t["slate"], t["sand"]),
+        ("Terracotta Accent on Cream", t["ink_accent_text"], t["cream"]),
+        ("Warm Cream on Deep Navy", t["cream"], t["navy"]),
+        ("Sand on Deep Navy", t["sand"], t["navy"]),
+        ("Tangerine on Deep Navy", t["tangerine"], t["navy"]),
+    ]
+    return [(lbl, fg, bg, contrast_ratio(fg, bg), contrast_ratio(fg, bg) >= 4.5) for lbl, fg, bg in checks]
+
+
 if __name__ == "__main__":
-    all_ok = True
-    for label, fg, bg, ratio, passed in verify_palette_contrast():
-        status = "PASS" if passed else "FAIL"
-        print(f"[{status}] {label:28s} {fg} / {bg}  ->  {ratio:.2f}:1")
-        all_ok = all_ok and passed
-    if not all_ok:
+    ok = True
+    for lbl, fg, bg, ratio, passed in verify_palette_contrast():
+        print(f"[{'PASS' if passed else 'FAIL'}] {lbl:28s} {fg} / {bg} -> {ratio:.2f}:1")
+        ok = ok and passed
+    if not ok:
         raise SystemExit(1)

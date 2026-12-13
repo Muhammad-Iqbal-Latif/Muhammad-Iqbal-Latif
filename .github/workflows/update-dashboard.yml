@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live dashboard SVGs
+      - name: Generate live Aegean Greek dashboard SVGs
         env:
           GITHUB_USERNAME: ${{ github.repository_owner }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
@@ -48,7 +48,6 @@ jobs:
               "stats.svg",
               "languages.svg",
               "contributions.svg",
-              "serpent-trail.svg",
               "activity.svg",
               "repos.svg",
           ]
@@ -59,7 +58,7 @@ jobs:
               raw = p.read_bytes()
               assert 500 < len(raw) < 150_000, f"Unexpected size for {p}: {len(raw)}"
               ET.fromstring(raw)
-          print("All 6 generated SVGs validated.")
+          print("All 5 generated SVGs validated.")
           EOF
 
       - name: Commit updated dashboard SVGs
