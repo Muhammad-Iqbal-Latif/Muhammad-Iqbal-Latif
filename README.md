@@ -5,7 +5,7 @@
 <p align="center">
   <a href="mailto:fa23-bct-026@isbstudent.comsats.edu.pk"><strong>Email</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://the-blue-serpent.vercel.app"><strong>Portfolio</strong></a>
+  <a href="https://blueserpent.vercel.app"><strong>Portfolio</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://tryhackme.com/p/TheBlueSerpent"><strong>TryHackMe</strong></a>
   &nbsp;&middot;&nbsp;
